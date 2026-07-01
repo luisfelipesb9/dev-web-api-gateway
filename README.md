@@ -87,7 +87,3 @@ Copie `.env.example` para `.env` e ajuste os valores antes de subir:
 ```bash
 cp .env.example .env
 ```
-
-## Segurança
-
-Este é um projeto acadêmico. Ver [SECURITY.md](SECURITY.md) para o que foi corrigido (segredos, CORS, rate limiting) e o que fica fora de escopo (autenticação, IDOR, TLS).
