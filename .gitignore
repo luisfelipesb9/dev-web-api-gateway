@@ -1,0 +1,24 @@
+# Segredos e configuração local
+.env
+.claude/
+
+# Java / Maven
+**/target/
+*.class
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+
+# Logs
+*.log
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.iml
+
+# OS
+.DS_Store

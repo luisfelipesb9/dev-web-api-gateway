@@ -1,0 +1,589 @@
+/* ─── 1. CSS RESET + ROOT VARS ─────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  letter-spacing: 0;
+}
+
+:root {
+  --font-base: 'Montserrat', sans-serif;
+
+  --color-navy-900: #0b1f3a;
+  --color-navy-800: #0f2d5e;
+  --color-navy-700: #163e7c;
+  --color-navy-600: #1a4080;
+  --color-navy-100: #e8eef7;
+  --color-navy-050: #f4f7fc;
+  --color-white:    #ffffff;
+
+  --color-accent:    #2563eb;
+  --color-accent-lt: #dbeafe;
+
+  --color-success:    #16a34a;
+  --color-success-lt: #dcfce7;
+  --color-warning:    #ca8a04;
+  --color-warning-lt: #fef9c3;
+  --color-danger:     #dc2626;
+  --color-danger-lt:  #fee2e2;
+
+  --color-text-1: #0f172a;
+  --color-text-2: #475569;
+  --color-text-3: #94a3b8;
+  --color-border: #cbd5e1;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.10), 0 2px 4px rgba(0,0,0,.06);
+}
+
+/* ─── 2. TYPOGRAPHY ─────────────────────────────────────────── */
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-base);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--color-text-1);
+  background: var(--color-navy-050);
+  line-height: 1.6;
+}
+
+h1 { font-size: 2rem;     font-weight: 900; color: var(--color-navy-800); line-height: 1.2; }
+h2 { font-size: 1.5rem;   font-weight: 800; color: var(--color-navy-800); line-height: 1.25; }
+h3 { font-size: 1.125rem; font-weight: 700; color: var(--color-navy-800); line-height: 1.3; }
+
+a { color: var(--color-accent); text-decoration: none; font-weight: 600; }
+a:hover { text-decoration: underline; }
+
+/* ─── 3. LAYOUT ─────────────────────────────────────────────── */
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.page-shell {
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+  flex: 1;
+}
+
+.page-title {
+  margin-bottom: 2rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ─── 4. NAVBAR ─────────────────────────────────────────────── */
+.navbar {
+  background: var(--color-navy-800);
+  padding: 0 1.5rem;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,.18);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-brand {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--color-white);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.navbar-brand span {
+  color: #7eb3ff;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+}
+
+.navbar-links .nav-link {
+  color: rgba(255,255,255,0.72);
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.navbar-links .nav-link:hover {
+  background: rgba(255,255,255,0.1);
+  color: var(--color-white);
+  text-decoration: none;
+}
+
+.navbar-links .nav-link.active {
+  background: rgba(255,255,255,0.15);
+  color: var(--color-white);
+}
+
+/* ─── 5. BUTTONS ─────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-base);
+  font-size: 0.875rem;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s;
+  white-space: nowrap;
+}
+
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--color-navy-800);
+  color: var(--color-white);
+  font-weight: 700;
+  border-color: var(--color-navy-800);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-navy-700);
+  border-color: var(--color-navy-700);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-navy-800);
+  font-weight: 600;
+  border-color: var(--color-navy-800);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--color-navy-100);
+}
+
+.btn-danger {
+  background: transparent;
+  color: var(--color-danger);
+  font-weight: 600;
+  border-color: var(--color-danger);
+}
+.btn-danger:hover:not(:disabled) {
+  background: var(--color-danger-lt);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-2);
+  font-weight: 600;
+  border-color: var(--color-border);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--color-navy-100);
+  color: var(--color-text-1);
+}
+
+/* ─── 6. FORMS + INPUTS ──────────────────────────────────────── */
+.form-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-card h3 {
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.form-group label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-2);
+}
+
+.input {
+  font-family: var(--font-base);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--color-text-1);
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.75rem;
+  width: 100%;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+}
+
+.input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-lt);
+}
+
+.input--error {
+  border-color: var(--color-danger);
+}
+.input--error:focus {
+  box-shadow: 0 0 0 3px var(--color-danger-lt);
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  margin-top: 0.25rem;
+}
+
+/* ─── 7. FIELD ERROR ─────────────────────────────────────────── */
+.field-error {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-danger);
+  margin-top: 2px;
+}
+
+/* ─── 8. TABLES ──────────────────────────────────────────────── */
+.table-wrapper {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.data-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.data-table thead {
+  background: var(--color-navy-800);
+}
+
+.data-table thead th {
+  color: var(--color-white);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  white-space: nowrap;
+}
+
+.data-table tbody td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--color-navy-100);
+  font-size: 0.9rem;
+  color: var(--color-text-1);
+  vertical-align: middle;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tbody tr.clickable {
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.data-table tbody tr.clickable:hover {
+  background: var(--color-navy-100);
+}
+
+.table-empty {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--color-text-3);
+  font-weight: 600;
+}
+
+/* Skeleton loader */
+.skeleton-row td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--color-navy-100);
+}
+
+.skeleton-cell {
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ─── 9. STAT CARD ───────────────────────────────────────────── */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.stat-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-left: 5px solid var(--color-navy-800);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-2);
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--color-navy-800);
+  line-height: 1;
+}
+
+.stat-card.loading .stat-number {
+  height: 36px;
+  width: 80px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+/* ─── 10. SCHOOL CARD (detail) ───────────────────────────────── */
+.school-card {
+  background: var(--color-navy-050);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.school-card h3 {
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.school-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem 1.5rem;
+}
+
+.school-detail-item label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-3);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.school-detail-item span {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text-1);
+}
+
+/* ─── 11. BANNER ─────────────────────────────────────────────── */
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--banner-color, var(--color-accent));
+  background: var(--banner-bg, var(--color-accent-lt));
+  margin-bottom: 1.25rem;
+  font-size: 0.9rem;
+}
+
+.banner.error   { --banner-color: var(--color-danger);  --banner-bg: var(--color-danger-lt); }
+.banner.warning { --banner-color: var(--color-warning); --banner-bg: var(--color-warning-lt); }
+.banner.success { --banner-color: var(--color-success); --banner-bg: var(--color-success-lt); }
+
+.banner-icon { flex-shrink: 0; margin-top: 1px; }
+.banner-msg  { flex: 1; font-weight: 600; color: var(--color-text-1); }
+
+.banner-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-3);
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0;
+  flex-shrink: 0;
+}
+.banner-close:hover { color: var(--color-text-1); }
+
+/* ─── 12. SPINNER ────────────────────────────────────────────── */
+.spinner-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 3rem 0;
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--color-navy-100);
+  border-top-color: var(--color-navy-800);
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── 13. TAG / BADGE ────────────────────────────────────────── */
+.tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--color-navy-100);
+  color: var(--color-navy-800);
+}
+
+.tag-mono {
+  font-family: 'Courier New', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--color-navy-100);
+  color: var(--color-navy-700);
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+}
+
+/* ─── 14. PAGE: DETAIL ───────────────────────────────────────── */
+.detail-header {
+  margin-bottom: 2rem;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-2);
+  text-decoration: none;
+  margin-bottom: 1rem;
+}
+.back-link:hover { color: var(--color-navy-800); text-decoration: none; }
+
+.detail-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.5rem;
+}
+
+.detail-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem 2rem;
+}
+
+.detail-field label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-3);
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.detail-field span {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-1);
+}
+
+/* ─── 15. TABLE ACTIONS ──────────────────────────────────────── */
+.actions-th {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.actions-cell {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.row-actions {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.btn-sm {
+  padding: 0.25rem 0.65rem;
+  font-size: 0.8125rem;
+}
+
+/* ─── 16. DETAIL TITLE ROW ───────────────────────────────────── */
+.detail-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ─── 17. UTILITIES ──────────────────────────────────────────── */
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.text-muted { color: var(--color-text-3); font-weight: 400; font-size: 0.875rem; }
+.not-found {
+  text-align: center;
+  padding: 4rem 1rem;
+}
+.not-found h2 { margin-bottom: 0.75rem; }
